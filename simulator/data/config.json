@@ -1,0 +1,175 @@
+{
+  "variables": {
+    "cash": {
+      "name": "Efectivo",
+      "default": 100,
+      "min": 0,
+      "max": 150,
+      "display_max": 100,
+      "color_logic": "positive"
+    },
+    "inventory": {
+      "name": "Inventario",
+      "default": 100,
+      "min": 0,
+      "max": 150,
+      "display_max": 100,
+      "color_logic": "positive"
+    },
+    "customers": {
+      "name": "Clientes",
+      "default": 100,
+      "min": 0,
+      "max": 150,
+      "display_max": 100,
+      "color_logic": "positive"
+    },
+    "satisfaction": {
+      "name": "Satisfaccion",
+      "default": 100,
+      "min": 0,
+      "max": 150,
+      "display_max": 100,
+      "color_logic": "positive"
+    },
+    "risk": {
+      "name": "Riesgo",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "display_max": 100,
+      "color_logic": "inverse"
+    }
+  },
+  "month": {
+    "default": 1,
+    "min": 1,
+    "max": 12
+  },
+  "health": {
+    "thresholds": {
+      "expansion": 85,
+      "stable": 65,
+      "tension": 45,
+      "operational_risk": 25
+    },
+    "labels": {
+      "expansion": "Expansion estable",
+      "stable": "Operacion saludable",
+      "tension": "Tension estructural",
+      "operational_risk": "Riesgo operativo",
+      "crisis": "Crisis"
+    },
+    "color_thresholds": {
+      "good": 65,
+      "warning": 45
+    }
+  },
+  "phases": {
+    "1": {
+      "name": "Fase 1: Ilusion de Estabilidad",
+      "description": "Todo parece bajo control. Las decisiones son simples.",
+      "events_range": [1, 2],
+      "color": "green"
+    },
+    "2": {
+      "name": "Fase 2: Estres del Sistema",
+      "description": "Las variables empiezan a tensionarse. Cada decision importa.",
+      "events_range": [3, 5],
+      "color": "yellow"
+    },
+    "3": {
+      "name": "Fase 3: Colapso o Adaptacion",
+      "description": "Eventos impredecibles. Solo los sistemas resilientes sobreviven.",
+      "events_range": [6, 8],
+      "color": "red"
+    }
+  },
+  "ai_modes": {
+    "diagnostic": {
+      "name": "IA Diagnostico",
+      "description": "Te hace preguntas para entender el sistema",
+      "trigger": "always"
+    },
+    "risk": {
+      "name": "IA Riesgo",
+      "description": "Advierte sobre consecuencias",
+      "trigger": "high_risk"
+    },
+    "blind": {
+      "name": "IA Ciega",
+      "description": "No tiene suficientes datos",
+      "trigger": "missing_data"
+    }
+  },
+  "categories": {
+    "demand": {
+      "name": "DEMANDA",
+      "color": "green",
+      "icon": "📈"
+    },
+    "supply": {
+      "name": "SUMINISTRO",
+      "color": "yellow",
+      "icon": "📦"
+    },
+    "operations": {
+      "name": "OPERACIONES",
+      "color": "cyan",
+      "icon": "⚙️"
+    },
+    "black_swan": {
+      "name": "CISNE NEGRO",
+      "color": "red",
+      "icon": "🦢"
+    },
+    "ai_opportunity": {
+      "name": "OPORTUNIDAD IA",
+      "color": "magenta",
+      "icon": "🤖"
+    }
+  },
+  "value_colors": {
+    "positive": {
+      "good": "green",
+      "warning": "yellow",
+      "bad": "red"
+    },
+    "inverse": {
+      "good": "green",
+      "warning": "yellow",
+      "bad": "red"
+    }
+  },
+  "value_thresholds": {
+    "positive": {
+      "good": 60,
+      "warning": 40
+    },
+    "inverse": {
+      "good": 30,
+      "warning": 50
+    }
+  },
+  "event_cycles": {
+    "standard": {
+      "name": "Ciclo Estandar",
+      "shows_state": true,
+      "shows_ai": true,
+      "shows_lesson": true
+    },
+    "compressed": {
+      "name": "Ciclo Comprimido",
+      "shows_state": false,
+      "shows_ai": false,
+      "shows_lesson": true
+    },
+    "high_stakes": {
+      "name": "Ciclo de Alta Tension",
+      "shows_state": true,
+      "shows_ai": true,
+      "shows_lesson": true,
+      "requires_questions_first": true
+    }
+  }
+}

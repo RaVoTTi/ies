@@ -1,0 +1,131 @@
+{
+  "intro": {
+    "title": "SIMULADOR DE NEGOCIOS v2.0",
+    "subtitle": "Acabamos de comprar una empresa. No sabemos si va a sobrevivir.",
+    "business_label": "Empresa",
+    "month_label": "Mes",
+    "objective": "Objetivo: Tomar decisiones para mantener el negocio saludable.",
+    "warning": "Cada evento tiene consecuencias. No hay respuestas perfectas.",
+    "start_prompt": "Presiona ENTER para comenzar...",
+    "narrative_intro": [
+      "Ustedes son los directores.",
+      "La IA es su asesor.",
+      "En 30 minutos vamos a descubrir si sobrevive."
+    ]
+  },
+  "phases": {
+    "1": {
+      "title": "FASE 1: ILUSION DE ESTABILIDAD",
+      "description": "Todo parece bajo control. Las decisiones son simples.",
+      "narrative": "Los primeros dias son faciles. El sistema no ha sido probado."
+    },
+    "2": {
+      "title": "FASE 2: ESTRES DEL SISTEMA",
+      "description": "Las variables empiezan a tensionarse. Cada decision importa.",
+      "narrative": "El sistema empieza a mostrar grietas. Las decisiones tienen consecuencias reales."
+    },
+    "3": {
+      "title": "FASE 3: COLAPSO O ADAPTACION",
+      "description": "Eventos impredecibles. Solo los sistemas resilientes sobreviven.",
+      "narrative": "Ahora se separan los sistemas resilientes de los fragiles."
+    }
+  },
+  "state": {
+    "panel_title": "Estado Actual"
+  },
+  "event": {
+    "decision_prompt": "¿Que hacemos?",
+    "vote_prompt": "Tu decision (1-3):",
+    "invalid_choice": "Opcion no valida. Elige 1, 2 o 3.",
+    "invalid_choice_short": "Opcion no valida.",
+    "time_pressure": "TIEMPO LIMITADO: Tienes 10 segundos para decidir.",
+    "no_ai_this_round": "No puedes consultar IA esta ronda. El sistema requiere respuesta inmediata."
+  },
+  "outcome": {
+    "panel_title": "RESULTADO",
+    "table_headers": {
+      "variable": "Variable",
+      "before": "Antes",
+      "after": "Despues",
+      "change": "Cambio"
+    },
+    "health_label": "Salud del Negocio",
+    "continue_prompt": "Presiona ENTER para continuar..."
+  },
+  "ai_moments": {
+    "diagnostic": {
+      "panel_title": "MOMENTO IA: DIAGNOSTICO",
+      "intro_text": "El Asesor IA necesita mas informacion:",
+      "note_1": "La IA no te da respuestas.",
+      "note_2": "Te ayuda a hacer mejores preguntas.",
+      "continue_prompt": "Presiona ENTER para continuar..."
+    },
+    "risk": {
+      "panel_title": "MOMENTO IA: EVALUACION DE RIESGO",
+      "intro_text": "El Asesor IA analiza las consecuencias:",
+      "note_1": "Cada decision tiene trade-offs.",
+      "note_2": "No hay opciones perfectas.",
+      "continue_prompt": "Presiona ENTER para continuar..."
+    },
+    "blind": {
+      "panel_title": "MOMENTO IA: DATOS INSUFICIENTES",
+      "intro_text": "El Asesor IA no puede ayudar:",
+      "message": "No hay suficientes datos para analizar esta situacion.",
+      "note_1": "La IA solo es tan buena como los datos que tiene.",
+      "note_2": "Sin informacion, no hay analisis posible.",
+      "continue_prompt": "Presiona ENTER para continuar..."
+    },
+    "dataset_builder": {
+      "panel_title": "CONSOLA DE DATA SCIENCE",
+      "intro_text": "Construyamos el dataset que la IA necesita:",
+      "table_title": "Variables Requeridas",
+      "headers": {
+        "variable": "Variable de Entorno",
+        "status": "Estado en tu Base de Datos"
+      },
+      "status_ok": "OK (Inyectado)",
+      "status_missing": "NO INYECTADO",
+      "prompt": "¿Que dato le agregamos primero para que la IA deje de fallar?",
+      "continue_prompt": "Presiona ENTER para continuar..."
+    }
+  },
+  "lessons": {
+    "emergent_format": "Hoy el sistema nos enseño algo.",
+    "reflection_prompt": "¿Que variable subestimaste?",
+    "continue_prompt": "Presiona ENTER para continuar..."
+  },
+  "final": {
+    "panel_title": "SIMULACION COMPLETADA",
+    "events_completed_label": "Eventos completados",
+    "month_label": "Mes final",
+    "health_panel_title": "Salud del Negocio",
+    "reflection_title": "Reflexion final",
+    "reflection_lines": [
+      "Nunca hablamos realmente de pizzas.",
+      "Nunca hablamos realmente de supermercados.",
+      "Nunca hablamos realmente de mineria.",
+      "",
+      "Lo que estuvimos explorando fue como los seres humanos",
+      "entienden sistemas complejos.",
+      "",
+      "Logistica: inventario, cadena de suministro, demanda, resiliencia.",
+      "Ciencia de Datos: variables, informacion faltante, incertidumbre.",
+      "IA: el contexto importa, las preguntas importan."
+    ],
+    "thanks": "Gracias por jugar.",
+    "final_message": "¿Como toman mejores decisiones cuando el mundo es demasiado complejo para comprenderlo completamente?"
+  },
+  "ai_advisor": {
+    "title": "Asesor IA dice",
+    "intro_quote": "Para darte una mejor respuesta, necesito saber:",
+    "footer": "Mejores preguntas = Mejores respuestas",
+    "blind_message": "No hay suficientes datos para analizar.",
+    "risk_prefix": "Si eliges esto:",
+    "diagnostic_prefix": "Necesito entender:"
+  },
+  "animations": {
+    "typing_speed": 0.03,
+    "reveal_delay": 0.5,
+    "impact_pause": 1.0
+  }
+}

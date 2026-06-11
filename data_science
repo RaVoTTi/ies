@@ -1,0 +1,191 @@
+Data science no es una lista de técnicas ni un sinónimo de “usar IA” o “hacer gráficos”.
+
+Es más simple y más profundo:
+
+> **Data science es el proceso de convertir datos en decisiones útiles bajo incertidumbre.**
+
+---
+
+# 1. La idea central
+
+En cualquier problema real tenés esto:
+
+* algo que querés decidir (precios, stock, riesgo, rutas)
+* información incompleta (datos)
+* incertidumbre (no sabés qué va a pasar)
+
+Data science es lo que conecta esas tres cosas.
+
+---
+
+# 2. La versión más clara (pipeline real)
+
+En la práctica, se ve así:
+
+### 1. Recolectar datos
+
+* ventas
+* tiempos
+* comportamiento de clientes
+* sensores
+* logs
+
+### 2. Entenderlos
+
+* qué significan
+* qué falta
+* qué está sesgado
+
+### 3. Encontrar patrones
+
+* correlaciones
+* tendencias
+* anomalías
+
+### 4. Construir un modelo (o razonamiento)
+
+* puede ser estadístico
+* puede ser ML
+* puede ser simple heurística
+
+### 5. Tomar decisiones
+
+* subir precio
+* cambiar stock
+* optimizar logística
+
+### 6. Medir resultado
+
+* ¿funcionó?
+* ¿empeoró?
+* ¿qué aprendimos?
+
+---
+
+# 3. Lo importante (lo que casi nadie entiende)
+
+Data science NO es:
+
+* hacer modelos complejos
+* usar machine learning
+* entrenar redes neuronales
+
+Eso es solo una parte.
+
+---
+
+## La esencia real es:
+
+> tomar mejores decisiones con información incompleta
+
+---
+
+# 4. Ejemplo simple (tu mundo de logística)
+
+Supongamos:
+
+Querés decidir cuánto stock tener.
+
+### Sin data science:
+
+* “Creo que va a subir la demanda”
+* intuición
+
+### Con data science:
+
+* mirás demanda histórica
+* detectás patrones (fines de semana, eventos)
+* estimás variabilidad
+* calculás riesgo de stockout
+* decidís un nivel óptimo
+
+---
+
+# 5. Otro ejemplo (muy importante)
+
+### Supermercado (lo que mencionaste antes)
+
+Deciden poner cerveza cerca de pañales.
+
+Eso viene de data science porque:
+
+* analizan compras juntas (co-ocurrencia)
+* detectan patrones de comportamiento
+* optimizan layout para maximizar ventas
+
+No es marketing random.
+Es análisis de datos aplicado a comportamiento humano.
+
+---
+
+# 6. La conexión con tu simulador
+
+Tu juego ya ES data science sin decirlo.
+
+Cada ronda hace esto:
+
+* datos: estado del negocio
+* incertidumbre: evento
+* decisión: acción del jugador
+* resultado: nuevo dataset implícito
+
+Eso es literalmente un loop de data science.
+
+---
+
+# 7. La diferencia con AI (importante para tu talk)
+
+Mucha gente confunde:
+
+* AI ≠ data science
+
+### Data science:
+
+> entender y decidir con datos
+
+### AI:
+
+> automatizar o asistir esas decisiones
+
+En tu simulador:
+
+* el jugador hace data science
+* la IA hace preguntas (no decide)
+* el sistema genera datos
+
+---
+
+# 8. Definición corta para tu presentación
+
+Si querés una frase fuerte:
+
+> Data science es el proceso de transformar datos en decisiones bajo incertidumbre usando estadística, modelos y razonamiento.
+
+O más simple aún:
+
+> Es aprender a decidir mejor con datos, no con intuición.
+
+---
+
+# 9. La idea clave que te falta (la más importante)
+
+Data science no trata de “tener más datos”.
+
+Trata de:
+
+> reducir incertidumbre lo suficiente como para tomar una mejor decisión
+
+Eso conecta perfecto con tu simulador, porque cada evento es:
+
+* un shock de incertidumbre
+* una decisión
+* una actualización del sistema
+
+---
+
+Si querés, puedo ayudarte a conectar esto directamente con tu simulador y mostrarte:
+
+* qué parte es data science
+* qué parte es microeconomía
+* qué parte es AI
+* y cómo contarlo en la presentación para que cierre como una sola historia coherente

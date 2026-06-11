@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Decisiones: Operación Incertidumbre</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --panel: #161b22;
+            --text: #c9d1d9;
+            --green: #2ea043;
+            --green-glow: rgba(46, 160, 67, 0.4);
+            --red: #f85149;
+            --blue: #58a6ff;
+            --border: #30363d;
+            --mono: 'Courier New', Courier, monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR - FILE SYSTEM */
+        .sidebar {
+            width: 35%;
+            background-color: var(--panel);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .terminal-header {
+            font-family: var(--mono);
+            color: var(--green);
+            margin-bottom: 20px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .file-explorer { flex: 1; overflow-y: auto; }
+        
+        .file {
+            background: #0d1117;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-family: var(--mono);
+            font-size: 13px;
+            white-space: pre-wrap;
+            transition: all 0.3s;
+        }
+
+        .file-title {
+            color: var(--blue);
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .file-title::before { content: '📄 '; }
+
+        .file.updated {
+            border-color: var(--green);
+            box-shadow: 0 0 10px var(--green-glow);
+        }
+        .file.alert {
+            border-color: var(--red);
+            box-shadow: 0 0 10px rgba(248, 81, 73, 0.4);
+        }
+
+        /* MAIN CONTENT - INTERACTION */
+        .main {
+            width: 65%;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            position: relative;
+        }
+
+        .scene { display: none; flex: 1; flex-direction: column; justify-content: center; }
+        .scene.active { display: flex; animation: fadeIn 0.5s ease-in-out; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-size: 42px; margin-bottom: 20px; color: #fff; }
+        p { font-size: 20px; line-height: 1.6; margin-bottom: 30px; color: #8b949e; }
+        
+        .terminal-text {
+            font-family: var(--mono);
+            color: var(--green);
+            font-size: 24px;
+        }
+
+        /* FORMS & BUTTONS */
+        .input-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-family: var(--mono); color: var(--blue); }
+        input[type="text"], input[type="number"] {
+            width: 100%; max-width: 400px;
+            background: var(--bg); color: var(--text);
+            border: 1px solid var(--border);
+            padding: 12px; font-size: 18px; border-radius: 6px;
+            font-family: var(--mono); outline: none;
+        }
+        input:focus { border-color: var(--blue); }
+
+        .btn {
+            background-color: var(--border); color: var(--text);
+            border: 1px solid rgba(240, 246, 252, 0.1);
+            padding: 12px 24px; font-size: 18px; font-weight: 600;
+            border-radius: 6px; cursor: pointer; transition: 0.2s;
+            margin-top: 20px; display: inline-block;
+        }
+        .btn:hover { background-color: #484f58; border-color: #8b949e; }
+        .btn-primary { background-color: var(--green); color: #fff; border: none; }
+        .btn-primary:hover { background-color: #238636; box-shadow: 0 0 15px var(--green-glow); }
+        .btn-danger { background-color: var(--red); color: #fff; border: none; }
+
+        /* CHAT SIMULATION */
+        .chat-box {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: 8px; padding: 20px; margin-bottom: 20px;
+            height: 300px; overflow-y: auto; font-family: var(--mono);
+        }
+        .msg { margin-bottom: 15px; }
+        .msg-user { color: var(--blue); }
+        .msg-ai { color: var(--text); }
+        .msg-ai.bad { color: #8b949e; font-style: italic; }
+
+        /* DATASET BUILDER */
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+        .tag { background: rgba(88, 166, 255, 0.1); border: 1px solid var(--blue); color: var(--blue); padding: 8px 16px; border-radius: 20px; font-family: var(--mono); font-size: 14px; cursor: pointer; transition: 0.2s;}
+        .tag:hover { background: var(--blue); color: #000; }
+        .tag.selected { background: var(--blue); color: #000; }
+
+        .controls { position: absolute; bottom: 40px; right: 40px; display: flex; gap: 15px; }
+        
+        .typewriter-text { overflow: hidden; white-space: nowrap; border-right: .15em solid var(--green); animation: typing 3s steps(40, end), blink-caret .75s step-end infinite; }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--green); } }
+
+    </style>
+</head>
+<body>
+
+    <!-- VISTA DEL SISTEMA (ARCHIVOS) -->
+    <div class="sidebar">
+        <div class="terminal-header">
+            admin@server:~/workspace/company_data$ <span id="cli-cmd">ls -la</span>
+        </div>
+        <div class="file-explorer" id="file-explorer">
+            <!-- Archivos generados dinámicamente -->
+        </div>
+    </div>
+
+    <!-- PANTALLA PRINCIPAL DE INTERACCIÓN -->
+    <div class="main">
+        
+        <!-- ACTO 0: INTRODUCCIÓN -->
+        <div class="scene active" id="scene-0">
+            <h1 class="terminal-text" id="intro-text"></h1>
+            <p>Acabamos de comprar una empresa a ciegas.<br>No sabemos si va a sobrevivir el próximo trimestre.<br>Vamos a descubrirlo juntos.</p>
+            <div><button class="btn btn-primary" onclick="nextScene(1)">[ INICIAR SIMULACIÓN ]</button></div>
+        </div>
+
+        <!-- ACTO 1: FUNDAMOS LA EMPRESA -->
+        <div class="scene" id="scene-1">
+            <h1>Acto 1: Definir el Entorno</h1>
+            <p>¿Qué estamos operando? Necesito los parámetros base de la audiencia.</p>
+            
+            <div class="input-group">
+                <label>Industria / Tipo de Empresa</label>
+                <input type="text" id="inp-business" placeholder="Ej: Pizzería, Mina, Supermercado" value="Pizzería">
+            </div>
+            <div class="input-group">
+                <label>Ubicación Geográfica</label>
+                <input type="text" id="inp-location" placeholder="Ej: Malargüe" value="Malargüe">
+            </div>
+            <div class="input-group">
+                <label>Ventas Promedio Esperadas / Día</label>
+                <input type="number" id="inp-sales" value="100">
+            </div>
+            
+            <div><button class="btn btn-primary" onclick="saveAct1()">Generar empresa.json</button></div>
+        </div>
+
+        <!-- ACTO 2: EL PRIMER PROBLEMA -->
+        <div class="scene" id="scene-2">
+            <h1>Acto 2: Día 30</h1>
+            <p>La operación está en marcha. Tenemos datos iniciales, pero debemos tomar la primera decisión crítica sobre nuestro inventario.</p>
+            
+            <div style="background: rgba(46, 160, 67, 0.1); border-left: 4px solid var(--green); padding: 20px; margin-bottom: 30px;">
+                <h3 style="color: var(--text); margin-bottom: 10px;">Reporte de Sistema:</h3>
+                <ul style="color: #8b949e; list-style: none; font-family: var(--mono); line-height: 1.8;">
+                    <li>> Ventas sostenidas: <span id="lbl-sales">100</span> unidades/día.</li>
+                    <li>> Cobertura de stock actual: 3 días.</li>
+                    <li>> <strong>PREGUNTA:</strong> ¿Para cuántos días compramos materia prima hoy?</li>
+                </ul>
+            </div>
+
+            <div class="input-group">
+                <input type="number" id="inp-buy" placeholder="Días de stock a comprar (Ej: 7, 15, 30)">
+            </div>
+            <div><button class="btn btn-primary" onclick="saveAct2()">Ejecutar Orden de Compra</button></div>
+        </div>
+
+        <!-- ACTO 3: EL EVENTO INESPERADO -->
+        <div class="scene" id="scene-3">
+            <h1 style="color: var(--red);">Acto 3: Incertidumbre</h1>
+            <p>Alerta en el sistema. Las proyecciones lineales acaban de romperse.</p>
+            
+            <div style="border: 1px solid var(--red); padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px;">
+                <h2 style="color: var(--red); font-family: var(--mono); margin-bottom: 15px;">⚠️ ALERTA EXÓGENA</h2>
+                <p style="color: var(--text); margin: 0;">Se ha confirmado un <strong>Festival Regional / Evento Masivo</strong> para esta semana.</p>
+                <h1 style="color: var(--red); margin: 20px 0;">+ 40% DEMANDA ESTIMADA</h1>
+            </div>
+
+            <p>Pregunta a la audiencia: <em>¿Nuestro inventario actual soporta este impacto? ¿Seguimos con el plan?</em></p>
+            <div><button class="btn btn-danger" onclick="saveAct3()">Actualizar variables de entorno</button></div>
+        </div>
+
+        <!-- ACTO 4: FALLA DEL SISTEMA -->
+        <div class="scene" id="scene-4">
+            <h1>Acto 4: Resiliencia</h1>
+            <p>Decidimos reaccionar. Llamamos a nuestro proveedor principal para duplicar el pedido.</p>
+            
+            <div class="chat-box" style="border-color: var(--red);">
+                <div class="msg"><span class="msg-user">Sistema:</span> Iniciando handshake con Proveedor Principal...</div>
+                <div class="msg" style="color: #8b949e;">[Procesando...]</div>
+                <div class="msg"><span style="color: var(--red);">ERROR 503:</span> PROVEEDOR_NO_DISPONIBLE</div>
+                <div class="msg" style="color: #8b949e;">Motivo: Ruta bloqueada / Quiebre de stock en origen.</div>
+            </div>
+
+            <p>En logística, si tu plan A es tu único plan, no tienes plan.</p>
+            <div><button class="btn btn-primary" onclick="saveAct4()">Generar reporte_incidente.md</button></div>
+        </div>
+
+        <!-- ACTO 5: LA REVELACIÓN (DATA SCIENCE) -->
+        <div class="scene" id="scene-5">
+            <h1>Acto 5: El Explorador</h1>
+            <p>Le pedimos ayuda a una Inteligencia Artificial estándar.</p>
+            
+            <div class="chat-box">
+                <div class="msg"><span class="msg-user">Usuario:</span> El proveedor falló y hay un festival. ¿Qué hago?</div>
+                <div class="msg"><span class="msg-ai bad">IA: Para solucionar problemas de inventario debes buscar proveedores alternativos y optimizar tu cadena de suministro usando el modelo EOQ. Es importante mantener un buen servicio al cliente.</span></div>
+            </div>
+
+            <p style="color: var(--blue);">La respuesta es inútil. ¿Por qué? Porque le faltan datos. <br><strong>Construyamos el contexto (Dataset):</strong> ¿Qué variables no le estamos dando?</p>
+
+            <div class="tag-cloud" id="tags">
+                <div class="tag" onclick="this.classList.toggle('selected')">Ventas Históricas</div>
+                <div class="tag" onclick="this.classList.toggle('selected')">Clima/Lluvia</div>
+                <div class="tag" onclick="this.classList.toggle('selected')">Turismo Esperado</div>
+                <div class="tag" onclick="this.classList.toggle('selected')">Tiempos de Entrega (Lead Time)</div>
+                <div class="tag" onclick="this.classList.toggle('selected')">Costos de Proveedor B</div>
+                <div class="tag" onclick="this.classList.toggle('selected')">Nivel de Stock en Tiempo Real</div>
+                <div class="tag" onclick="this.classList.toggle('selected')">Capacidad de Almacenamiento</div>
+            </div>
+
+            <div><button class="btn btn-primary" onclick="finalReveal()">Unir los puntos</button></div>
+        </div>
+
+        <!-- FINAL -->
+        <div class="scene" id="scene-6">
+            <h1 class="terminal-text" style="font-size: 60px; margin-bottom: 10px;">Esto es DATA SCIENCE.</h1>
+            <h2 style="color: var(--text); font-weight: normal; margin-bottom: 40px;">Y todo lo que hicimos hoy, es <span style="color: var(--blue); font-weight: bold;">LOGÍSTICA</span>.</h2>
+            
+            <p style="font-size: 24px;">La IA no reemplazó nuestra toma de decisiones.</p>
+            <p style="font-size: 24px;">La IA expandió nuestro <strong>espacio de posibilidades</strong> al cruzar datos.</p>
+            
+            <div style="margin-top: 50px; font-family: var(--mono); color: var(--green);">
+                admin@server:~$ exit<br>
+                [Sesión finalizada]
+            </div>
+        </div>
+
+        <!-- Botones ocultos para que el orador pueda forzar saltos si lo necesita -->
+        <div class="controls">
+            <button class="btn" style="padding: 5px 10px; font-size: 12px; opacity: 0.3;" onclick="prevScene()">◄</button>
+            <button class="btn" style="padding: 5px 10px; font-size: 12px; opacity: 0.3;" onclick="nextSceneManual()">►</button>
+        </div>
+
+    </div>
+
+    <script>
+        // ESTADO GLOBAL DEL JUEGO
+        const state = {
+            act: 0,
+            empresa: {},
+            inventario: { stock_dias: 3, alerta: false },
+            proveedor: { estado: 'OK', alternativo: false }
+        };
+
+        // UI ELEMENTS
+        const fileExplorer = document.getElementById('file-explorer');
+        const cmdText = document.getElementById('cli-cmd');
+
+        // EFECTO MÁQUINA DE ESCRIBIR INICIAL
+        window.onload = function() {
+            const text = "$ ls -la";
+            let i = 0;
+            const target = document.getElementById("intro-text");
+            target.innerHTML = "$ ";
+            
+            function typeWriter() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                } else {
+                    target.innerHTML = "<span style='color:white'>$ ls</span> <br><br><span style='font-size:16px; color:#8b949e'>empresa.json<br>ventas.csv<br>inventario.csv<br>proveedores.csv</span>";
+                }
+            }
+            setTimeout(typeWriter, 500);
+            renderFiles();
+        };
+
+        // NAVEGACIÓN
+        function showScene(index) {
+            document.querySelectorAll('.scene').forEach(el => el.classList.remove('active'));
+            document.getElementById('scene-' + index).classList.add('active');
+            state.act = index;
+        }
+        function nextScene(index) { showScene(index); }
+        function prevScene() { if(state.act > 0) showScene(state.act - 1); }
+        function nextSceneManual() { if(state.act < 6) showScene(state.act + 1); }
+
+        // RENDERIZADO DEL SISTEMA DE ARCHIVOS VIRTUAL
+        function renderFiles() {
+            let html = '';
+            
+            // empresa.json
+            if (Object.keys(state.empresa).length > 0) {
+                html += \`<div class="file \${state.act === 1 ? 'updated' : ''}">
+<div class="file-title">empresa.json</div>{
+  "business": "\${state.empresa.business}",
+  "city": "\${state.empresa.location}",
+  "daily_demand": \${state.empresa.sales},
+  "status": "\${state.empresa.status}"
+}</div>\`;
+            } else {
+                html += \`<div class="file"><div class="file-title">empresa.json</div>{ "status": "PENDING_SETUP" }</div>\`;
+            }
+
+            // inventario.csv
+            if (state.act >= 2) {
+                const highlight = state.act === 2 || state.act === 3 ? 'updated' : '';
+                const stock = state.inventario.nuevo_stock || state.inventario.stock_dias;
+                html += \`<div class="file \${highlight}"><div class="file-title">inventario.csv</div>fecha,item,stock_dias,estado
+2026-06-10,materia_prima,\${stock},\${state.inventario.alerta ? 'ALERTA_QUIEBRE' : 'OK'}</div>\`;
+            }
+
+            // ventas.csv (Demanda proyectada)
+            if (state.act >= 3) {
+                const proj = Math.floor(state.empresa.sales * 1.4);
+                html += \`<div class="file updated"><div class="file-title">proyeccion_ventas.csv</div>fecha,evento,demanda_proyectada
+2026-06-15,FESTIVAL_REGIONAL,\${proj}</div>\`;
+            }
+
+            // reporte_incidente.md
+            if (state.act >= 4) {
+                html += \`<div class="file alert"><div class="file-title" style="color:var(--red)">reporte_incidente.md</div># CRÍTICO
+El proveedor Tier 1 ha rechazado la orden de compra multiplicada.
+Motivo: Capacidad excedida.
+Se requiere acción inmediata.</div>\`;
+            }
+
+            fileExplorer.innerHTML = html;
+        }
+
+        // ACCIONES DE ACTOS
+        function saveAct1() {
+            state.empresa = {
+                business: document.getElementById('inp-business').value,
+                location: document.getElementById('inp-location').value,
+                sales: parseInt(document.getElementById('inp-sales').value),
+                status: "ACTIVE"
+            };
+            document.getElementById('lbl-sales').innerText = state.empresa.sales;
+            cmdText.innerText = "cat empresa.json";
+            renderFiles();
+            setTimeout(() => nextScene(2), 800);
+        }
+
+        function saveAct2() {
+            const bought = parseInt(document.getElementById('inp-buy').value) || 0;
+            state.inventario.nuevo_stock = state.inventario.stock_dias + bought;
+            cmdText.innerText = "tail -f inventario.csv";
+            renderFiles();
+            setTimeout(() => nextScene(3), 800);
+        }
+
+        function saveAct3() {
+            state.empresa.status = "VOLATILE";
+            state.inventario.alerta = true;
+            cmdText.innerText = "cat proyeccion_ventas.csv";
+            renderFiles();
+            setTimeout(() => nextScene(4), 800);
+        }
+
+        function saveAct4() {
+            state.proveedor.estado = 'FAILED';
+            cmdText.innerText = "cat reporte_incidente.md";
+            renderFiles();
+            setTimeout(() => nextScene(5), 800);
+        }
+
+        function finalReveal() {
+            cmdText.innerText = "ejecutando model_predict.py...";
+            setTimeout(() => nextScene(6), 500);
+        }
+
+    </script>
+</body>
+</html>

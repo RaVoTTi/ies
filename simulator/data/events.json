@@ -1,0 +1,299 @@
+{
+  "events": [
+    {
+      "id": "festival",
+      "phase": 1,
+      "cycle": "standard",
+      "category": "demand",
+      "title": "Festival Regional",
+      "description": "Se anuncia un festival masivo en tu zona. La demanda podria dispararse.",
+      "ai_mode": "diagnostic",
+      "ai_questions": [
+        "¿Cual es tu capacidad maxima de produccion?",
+        "¿Cuanto inventario necesitas para cubrir un pico del 200%?",
+        "¿Puedes contratar temporalmente?"
+      ],
+      "reflection_question": "¿Que pasa cuando la demanda cambia sin aviso?",
+      "options": [
+        {
+          "id": "stock_up",
+          "text": "Aumentar inventario y contratar temporal",
+          "effects": {"cash": -15, "inventory": 30, "customers": 10, "satisfaction": 5, "risk": -5},
+          "outcome": "El festival fue un exito. Vendiste todo. La inversion fue grande pero valio la pena.",
+          "sets_flag": "prepared_for_demand"
+        },
+        {
+          "id": "normal",
+          "text": "Mantener operacion normal",
+          "effects": {"cash": 10, "inventory": -20, "customers": -5, "satisfaction": -15, "risk": 10},
+          "outcome": "Te quedaste sin stock. Muchos clientes se fueron a la competencia.",
+          "sets_flag": "missed_opportunity"
+        },
+        {
+          "id": "premium",
+          "text": "Subir precios por alta demanda",
+          "effects": {"cash": 20, "inventory": -10, "customers": -15, "satisfaction": -20, "risk": 5},
+          "outcome": "Ganaste mas por unidad pero perdiste clientes. Algunos no volveran.",
+          "sets_flag": "price_gouging"
+        }
+      ]
+    },
+    {
+      "id": "supplier_strike",
+      "phase": 1,
+      "cycle": "compressed",
+      "category": "supply",
+      "title": "Huelga de Proveedores",
+      "description": "Tu proveedor principal anuncia huelga indefinida.",
+      "ai_mode": "risk",
+      "ai_risk_message": "Si no tienes alternativas, el riesgo de quiebre de stock es del 80%.",
+      "reflection_question": "¿Que pasa cuando dependes de un solo punto?",
+      "options": [
+        {
+          "id": "alternative",
+          "text": "Buscar proveedor alternativo urgente",
+          "effects": {"cash": -20, "inventory": -5, "customers": 0, "satisfaction": 0, "risk": -10},
+          "outcome": "Encontraste un proveedor mas caro pero confiable. La operacion continua.",
+          "sets_flag": "diversified_suppliers"
+        },
+        {
+          "id": "wait",
+          "text": "Esperar a que termine la huelga",
+          "effects": {"cash": -5, "inventory": -30, "customers": -10, "satisfaction": -20, "risk": 20},
+          "outcome": "La huelga duro 3 semanas. Perdiste clientes importantes.",
+          "sets_flag": "supplier_fragility"
+        },
+        {
+          "id": "rationalize",
+          "text": "Racionar inventario existente",
+          "effects": {"cash": -5, "inventory": -10, "customers": -5, "satisfaction": -10, "risk": 5},
+          "outcome": "Lograste estirar el inventario. Algunos clientes se quejaron.",
+          "sets_flag": "conservative_approach"
+        }
+      ]
+    },
+    {
+      "id": "equipment_failure",
+      "phase": 2,
+      "cycle": "standard",
+      "category": "operations",
+      "title": "Falla de Equipo Critico",
+      "description": "La maquina principal se averio. La reparacion toma 5 dias.",
+      "ai_mode": "diagnostic",
+      "ai_questions": [
+        "¿Cual es el costo de oportunidad de 5 dias sin produccion?",
+        "¿Tienes seguro de equipos?",
+        "¿Puedes subcontratar temporalmente?"
+      ],
+      "reflection_question": "¿Que pasa cuando un solo punto falla?",
+      "options": [
+        {
+          "id": "repair_fast",
+          "text": "Reparacion express (costo doble)",
+          "effects": {"cash": -25, "inventory": -5, "customers": 0, "satisfaction": 5, "risk": -5},
+          "outcome": "La maquina quedo lista en 2 dias. Costo el doble pero recuperaste rapido.",
+          "sets_flag": "fast_recovery"
+        },
+        {
+          "id": "normal_repair",
+          "text": "Reparacion normal (5 dias)",
+          "effects": {"cash": -15, "inventory": -20, "customers": -10, "satisfaction": -15, "risk": 10},
+          "outcome": "5 dias sin produccion. El inventario bajo y los clientes se quejaron.",
+          "sets_flag": "slow_recovery"
+        },
+        {
+          "id": "outsource",
+          "text": "Subcontratar produccion temporal",
+          "effects": {"cash": -20, "inventory": 5, "customers": 0, "satisfaction": -5, "risk": 0},
+          "outcome": "Subcontrataste a un tercero. Mantuviste el servicio. La calidad bajo un poco.",
+          "sets_flag": "outsourced_production"
+        }
+      ]
+    },
+    {
+      "id": "ai_forecast",
+      "phase": 2,
+      "cycle": "high_stakes",
+      "category": "ai_opportunity",
+      "title": "Oportunidad: Analisis de Demanda",
+      "description": "Un consultor te ofrece un sistema de IA que predice demanda. Costo: $15,000.",
+      "ai_mode": "blind",
+      "ai_blind_message": "No puedo evaluar el ROI sin datos historicos de ventas, estacionalidad y tendencias.",
+      "dataset_variables": [
+        {"name": "Historico de Ventas (ventas.csv)", "status": "missing"},
+        {"name": "Pronostico Meteorologico (clima.api)", "status": "missing"},
+        {"name": "Calendario de Festivales (eventos.json)", "status": "ok"},
+        {"name": "Tiempos de Entrega Proveedor (logistica.db)", "status": "missing"}
+      ],
+      "reflection_question": "¿Que informacion necesitas antes de confiar en una IA?",
+      "options": [
+        {
+          "id": "buy_ai",
+          "text": "Invertir en el sistema de IA",
+          "effects": {"cash": -15, "inventory": 10, "customers": 5, "satisfaction": 10, "risk": -15},
+          "outcome": "El sistema funciona. Ahora puedes anticipar picos y valles.",
+          "sets_flag": "has_ai_system"
+        },
+        {
+          "id": "ignore_ai",
+          "text": "Seguir con intuicion",
+          "effects": {"cash": 0, "inventory": 0, "customers": 0, "satisfaction": 0, "risk": 5},
+          "outcome": "Decidiste no invertir. La incertidumbre continua.",
+          "sets_flag": "no_ai_system"
+        },
+        {
+          "id": "pilot",
+          "text": "Probar piloto por 1 mes",
+          "effects": {"cash": -8, "inventory": 5, "customers": 2, "satisfaction": 5, "risk": -8},
+          "outcome": "El piloto mostro resultados prometedores.",
+          "sets_flag": "ai_pilot_running"
+        }
+      ]
+    },
+    {
+      "id": "road_closure",
+      "phase": 3,
+      "cycle": "high_stakes",
+      "category": "black_swan",
+      "title": "Cierre de Ruta Principal",
+      "description": "Una inundacion bloqueo la unica ruta de acceso. Las entregas estan detenidas.",
+      "ai_mode": "risk",
+      "ai_risk_message": "Sin ruta alternativa, el riesgo de perdida de clientes es del 90% en 7 dias.",
+      "time_pressure": true,
+      "reflection_question": "¿Que pasa cuando el sistema no fue disenado para lo inesperado?",
+      "options": [
+        {
+          "id": "air_freight",
+          "text": "Enviar por avion (costo triple)",
+          "effects": {"cash": -30, "inventory": -5, "customers": 5, "satisfaction": 10, "risk": -10},
+          "outcome": "Costo carisimo pero cumpliste. Tu reputacion subio.",
+          "sets_flag": "emergency_response"
+        },
+        {
+          "id": "wait_road",
+          "text": "Esperar a que abran la ruta",
+          "effects": {"cash": -10, "inventory": -15, "customers": -15, "satisfaction": -25, "risk": 20},
+          "outcome": "La ruta tardo 10 dias. Perdiste clientes clave.",
+          "sets_flag": "passive_response"
+        },
+        {
+          "id": "local_stock",
+          "text": "Distribuir desde stock local",
+          "effects": {"cash": -5, "inventory": -25, "customers": -5, "satisfaction": -5, "risk": 10},
+          "outcome": "Usaste inventario local. Sirvio para clientes cercanos.",
+          "sets_flag": "partial_response"
+        }
+      ]
+    },
+    {
+      "id": "tourism_boom",
+      "phase": 3,
+      "cycle": "compressed",
+      "category": "demand",
+      "title": "Boom Turistico",
+      "description": "Tu zona se volvio viral. Demanda +150%.",
+      "ai_mode": "diagnostic",
+      "ai_questions": [
+        "¿Es temporal o permanente?",
+        "¿Puedes escalar operacion rapidamente?",
+        "¿Que pasa si el boom dura 3 meses?"
+      ],
+      "reflection_question": "¿El crecimiento siempre es bueno?",
+      "options": [
+        {
+          "id": "scale_fast",
+          "text": "Escalar operacion al maximo",
+          "effects": {"cash": 15, "inventory": -25, "customers": 20, "satisfaction": -5, "risk": 10},
+          "outcome": "Vendiste todo pero la calidad bajo. Creciste con tension.",
+          "sets_flag": "aggressive_growth"
+        },
+        {
+          "id": "selective",
+          "text": "Seleccionar clientes premium",
+          "effects": {"cash": 20, "inventory": -10, "customers": -5, "satisfaction": 10, "risk": -5},
+          "outcome": "Te enfocaste en alto margen. Menos volumen pero mejor rentabilidad.",
+          "sets_flag": "selective_growth"
+        },
+        {
+          "id": "partnerships",
+          "text": "Alianzas con otros negocios",
+          "effects": {"cash": 10, "inventory": -5, "customers": 10, "satisfaction": 5, "risk": -5},
+          "outcome": "Creaste una red local. Todos ganaron.",
+          "sets_flag": "network_approach"
+        }
+      ]
+    },
+    {
+      "id": "competitor_closes",
+      "phase": 3,
+      "cycle": "standard",
+      "category": "demand",
+      "title": "Competidor Cierra",
+      "description": "Tu principal competidor quiebra. Sus clientes buscan proveedor.",
+      "ai_mode": "risk",
+      "ai_risk_message": "Crecer rapido puede tensar tu operacion. ¿Puedes mantener calidad?",
+      "reflection_question": "¿Los exitos de otros siempre son buenos para ti?",
+      "options": [
+        {
+          "id": "absorb_all",
+          "text": "Absorber todos los clientes posibles",
+          "effects": {"cash": 15, "inventory": -20, "customers": 25, "satisfaction": -10, "risk": 15},
+          "outcome": "Creciste rapido pero la operacion se tensa.",
+          "sets_flag": "overextension"
+        },
+        {
+          "id": "selective_growth",
+          "text": "Seleccionar clientes estrategicos",
+          "effects": {"cash": 10, "inventory": -5, "customers": 15, "satisfaction": 5, "risk": 0},
+          "outcome": "Creciste de forma controlada. Posicion solida.",
+          "sets_flag": "controlled_growth"
+        },
+        {
+          "id": "acquire_assets",
+          "text": "Comprar activos del competidor",
+          "effects": {"cash": -20, "inventory": 20, "customers": 10, "satisfaction": 0, "risk": -10},
+          "outcome": "Compraste equipo a buen precio. Mas capacidad, menos competencia.",
+          "sets_flag": "acquired_assets"
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "phase": 3,
+      "cycle": "standard",
+      "category": "operations",
+      "title": "Momento de Reflexion",
+      "description": "Has pasado por varios eventos. Es momento de evaluar.",
+      "ai_mode": "diagnostic",
+      "ai_questions": [
+        "¿Que variables estan mas debiles?",
+        "¿Que decisiones anteriores fueron mas impactantes?",
+        "¿Que aprenderias si pudieras volver atras?"
+      ],
+      "reflection_question": "¿Todo esta conectado. Que no viste antes?",
+      "options": [
+        {
+          "id": "optimize_inventory",
+          "text": "Optimizar gestion de inventario",
+          "effects": {"cash": 5, "inventory": 15, "customers": 5, "satisfaction": 10, "risk": -10},
+          "outcome": "Implementaste mejores practicas. El inventario mejoro.",
+          "sets_flag": "optimized_inventory"
+        },
+        {
+          "id": "customer_focus",
+          "text": "Enfocarse en experiencia del cliente",
+          "effects": {"cash": -5, "inventory": 0, "customers": 10, "satisfaction": 20, "risk": -5},
+          "outcome": "La satisfaccion subio. Los clientes son mas leales.",
+          "sets_flag": "customer_centric"
+        },
+        {
+          "id": "risk_mitigation",
+          "text": "Reducir riesgos criticos",
+          "effects": {"cash": -10, "inventory": 5, "customers": 0, "satisfaction": 5, "risk": -20},
+          "outcome": "Diversificaste proveedores. La operacion es mas resiliente.",
+          "sets_flag": "resilient_system"
+        }
+      ]
+    }
+  ]
+}
